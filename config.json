@@ -9,8 +9,9 @@
   "seconds_per_cut": 3.0,
   "privacy": "public",
   "category_id": "17",
-  "default_tags": ["desk job fitness", "workout for busy people", "9 to 5 workout", "gym habit", "short workout", "fitness for office workers", "shorts"],
-  "default_hashtags": "#shorts #workout #deskjob #busyschedule #gymhabit",
+  "default_tags": ["desk job fitness", "workout for busy people", "9 to 5 workout", "gym after work", "office worker workout", "tech worker fitness", "work from home workout", "quick workout", "gym habit", "desk job strong", "busy professional fitness", "work life balance", "consistency", "gym motivation", "bondistry", "shorts"],
+  "default_hashtags": "#shorts #deskjob #9to5workout #officeworkout #workfromhomeworkout #busyprofessional #gymafterwork #quickworkout #homeworkout #gymhabit #worklifebalance #techlife #deskjobstrong #fitnessroutine #bondistry",
+  "seo_line": "Workouts and habits for people with a demanding desk or tech job: short, practical, no gym hype.",
   "post_first_comment": true,
   "gemini_model": "gemini-2.5-flash"
 }
