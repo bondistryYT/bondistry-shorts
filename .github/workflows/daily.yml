@@ -23,18 +23,25 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: One-day skip (Day 1 was posted manually on 2026-12-18)
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%F)" = "2026-12-19" ] && [ "$(date -u +%H)" -lt 12 ]; then echo "SKIP=1" >> $GITHUB_ENV; fi
       - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
         with:
           python-version: "3.12"
       - name: Install ffmpeg
+        if: env.SKIP != '1'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -r requirements.txt
+      - if: env.SKIP != '1'
+        run: pip install -r requirements.txt
       - name: Pick slot
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "SLOT=${{ inputs.slot }}" >> $GITHUB_ENV;
           elif [ "${{ github.event.schedule }}" = "0 19 * * *" ]; then echo "SLOT=am" >> $GITHUB_ENV;
           else echo "SLOT=pm" >> $GITHUB_ENV; fi
       - name: Learn from analytics, make and upload one Short
+        if: env.SKIP != '1'
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -45,7 +52,7 @@ jobs:
           if [ -n "$YT_CLIENT_SECRET_JSON" ]; then echo "$YT_CLIENT_SECRET_JSON" > client_secret.json; fi
           python run.py --slot $SLOT
       - name: Save progress (used scripts, stats, strategy)
-        if: always()
+        if: always() && env.SKIP != '1'
         run: |
           git config user.name "bondistry-bot"
           git config user.email "bot@users.noreply.github.com"
