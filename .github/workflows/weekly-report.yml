@@ -1,7 +1,7 @@
 name: Weekly report
 on:
   schedule:
-    - cron: "0 22 * * 0"   # Sundays 22:00 UTC (5pm Eastern, an hour before the 6pm summary)
+    - cron: "0 22 * * 0"
   workflow_dispatch: {}
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "bondistry-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add reports state.json strategy.json
+          for f in reports state.json strategy.json; do if [ -e "$f" ]; then git add "$f"; fi; done
           git commit -m "weekly report" || true
           git pull --rebase || true
           git push || true
