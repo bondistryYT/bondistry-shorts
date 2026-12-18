@@ -37,7 +37,8 @@ def fmt_of(s):
 
 
 def pick_script(bank, state, strategy, slot):
-    """AM slot: next episode of the 14-day series while any remain. Otherwise: weighted pick by format performance."""
+    """AM slot: next episode of the 14-day series while any remain. Otherwise (evening): weighted pick by format
+    performance, leaning toward relatable scenario/myth scripts (the motivating, you-can-do-this ones)."""
     unused = [s for s in bank if s["id"] not in state["used"] and quality.check(s)[0]]
     eps = sorted((s for s in unused if is_episode(s)), key=lambda s: s["id"])
     if eps and slot in ("am", None):
@@ -46,7 +47,8 @@ def pick_script(bank, state, strategy, slot):
     if not pool:
         return None
     w = strategy.get("format_weights", {})
-    return random.choices(pool, weights=[w.get(fmt_of(s), 1.0) for s in pool], k=1)[0]
+    lean = {"scenario": 1.5, "myth": 1.5} if slot == "pm" else {}
+    return random.choices(pool, weights=[w.get(fmt_of(s), 1.0) * lean.get(fmt_of(s), 1.0) for s in pool], k=1)[0]
 
 
 def hints_from(strategy):
@@ -131,13 +133,14 @@ def main():
                   label=script.get("label", ""), panel_title=script.get("card_title", ""), cards=cards)
     print(f"  rendered {video}")
 
-    hashtags = cfg["default_hashtags"]
+    hashtags = cfg["default_hashtags"]  # keep at 15 or fewer: YouTube ignores ALL hashtags past 15
     title = script["title"]
     if "#shorts" not in title.lower():
         title = f"{title} #shorts"
+    seo = cfg.get("seo_line", "")
     meta = {
         "title": title,
-        "description": (f"{script['hook']}\n\n{script['comment']}\n\n"
+        "description": (f"{script['hook']} {seo}\n\n{script['comment']}\n\n"
                         + (f"Series: {script['series']}. New episode daily, follow so you do not miss the next one.\n\n"
                            if script.get("series") else "") + hashtags),
         "tags": cfg["default_tags"],
