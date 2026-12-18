@@ -1,0 +1,16 @@
+{
+  "channel_tag": "BONDISTRY",
+  "voices": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-AvaNeural", "en-US-EmmaNeural"],
+  "rate": "+4%",
+  "pitch": "+0Hz",
+  "caption_color": "#FFFFFF",
+  "highlights": ["#FFD400", "#7CFFB2", "#6BD5FF", "#FF8A4A"],
+  "music_volume": 0.06,
+  "seconds_per_cut": 3.0,
+  "privacy": "public",
+  "category_id": "17",
+  "default_tags": ["desk job fitness", "workout for busy people", "9 to 5 workout", "gym habit", "short workout", "fitness for office workers", "shorts"],
+  "default_hashtags": "#shorts #workout #deskjob #busyschedule #gymhabit",
+  "post_first_comment": true,
+  "gemini_model": "gemini-2.5-flash"
+}
