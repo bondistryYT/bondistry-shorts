@@ -1,4 +1,4 @@
-"""Vertical stock footage from Pexels (free API key). Falls back to animated gradients."""
+"""Stock footage from Pixabay (free key, primary) or Pexels (optional fallback). Falls back to animated gradients."""
 import os
 import random
 import subprocess
@@ -18,6 +18,25 @@ def _pexels_search(term, key):
         timeout=30)
     r.raise_for_status()
     return r.json().get("videos", [])
+
+
+def _pixabay_search(term, key):
+    r = requests.get(
+        "https://pixabay.com/api/videos/",
+        params={"key": key, "q": term, "per_page": 30, "safesearch": "true"},
+        timeout=30)
+    r.raise_for_status()
+    return r.json().get("hits", [])
+
+
+def _pixabay_file(hit):
+    """Prefer portrait files; otherwise a landscape one (render.py center-crops to 9:16)."""
+    vids = hit.get("videos", {})
+    for size in ("large", "medium"):
+        v = vids.get(size) or {}
+        if v.get("url") and v.get("height", 0) >= 720:
+            return v["url"]
+    return None
 
 
 def _best_file(video):
@@ -48,6 +67,7 @@ def get_clips(terms, n, used_ids=None):
     """Return n clip paths. Picks different clips per cut; never repeats within one video."""
     CACHE.mkdir(exist_ok=True)
     key = os.environ.get("PEXELS_API_KEY")
+    pix = os.environ.get("PIXABAY_API_KEY")
     used_ids = used_ids if used_ids is not None else set()
     clips = []
     own = sorted((Path(__file__).parent / "clips").glob("*.mp4")) + sorted((Path(__file__).parent / "clips").glob("*.mov"))
@@ -56,7 +76,26 @@ def get_clips(terms, n, used_ids=None):
         path = None
         if own and i % 2 == 0:  # your own phone footage (folder: clips/) is mixed in every other cut
             path = random.choice(own)
-        elif key:
+        if path is None and pix and not (own and i % 2 == 0):
+            try:
+                hits = _pixabay_search(term, pix)
+                random.shuffle(hits)
+                for h in hits:
+                    hid = f"pix{h['id']}"
+                    if hid in used_ids:
+                        continue
+                    link = _pixabay_file(h)
+                    if not link:
+                        continue
+                    p = CACHE / f"pixabay_{h['id']}.mp4"
+                    if not p.exists():
+                        _download(link, p)
+                    used_ids.add(hid)
+                    path = p
+                    break
+            except Exception as e:
+                print(f"[footage] Pixabay failed for '{term}': {e}")
+        if path is None and key and not (own and i % 2 == 0):
             try:
                 vids = _pexels_search(term, key)
                 random.shuffle(vids)
