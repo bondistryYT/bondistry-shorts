@@ -1,0 +1,55 @@
+name: Post Shorts
+# Two Shorts a day. Times are UTC (EST, winter): 19:00 = 2pm Eastern, 00:00 = 7pm Eastern. In summer (EDT) change to 18:00 and 23:00.
+on:
+  schedule:
+    - cron: "0 19 * * *"
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "am or pm"
+        default: "am"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts
+  cancel-in-progress: false
+
+jobs:
+  make-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Pick slot
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "SLOT=${{ inputs.slot }}" >> $GITHUB_ENV;
+          elif [ "${{ github.event.schedule }}" = "0 19 * * *" ]; then echo "SLOT=am" >> $GITHUB_ENV;
+          else echo "SLOT=pm" >> $GITHUB_ENV; fi
+      - name: Learn from analytics, make and upload one Short
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+        run: |
+          if [ -n "$YT_CLIENT_SECRET_JSON" ]; then echo "$YT_CLIENT_SECRET_JSON" > client_secret.json; fi
+          python run.py --slot $SLOT
+      - name: Save progress (used scripts, stats, strategy)
+        if: always()
+        run: |
+          git config user.name "bondistry-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json strategy.json scripts_bank.json
+          git commit -m "progress ($SLOT)" || true
+          git pull --rebase || true
+          git push || true
