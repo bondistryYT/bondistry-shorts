@@ -1,0 +1,39 @@
+name: Weekly report
+on:
+  schedule:
+    - cron: "0 22 * * 0"   # Sundays 22:00 UTC (5pm Eastern, an hour before the 6pm summary)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: shorts
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build the report and open it as an issue (GitHub emails you)
+        env:
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$YT_CLIENT_SECRET_JSON" ]; then echo "$YT_CLIENT_SECRET_JSON" > client_secret.json; fi
+          python report.py --issue
+      - name: Save report and strategy
+        run: |
+          git config user.name "bondistry-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add reports state.json strategy.json
+          git commit -m "weekly report" || true
+          git pull --rebase || true
+          git push || true
