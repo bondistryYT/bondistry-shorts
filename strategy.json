@@ -1,0 +1,25 @@
+{
+ "updated": "2026-12-19",
+ "format_weights": {
+  "series": 1.0,
+  "workout": 1.0,
+  "scenario": 1.0,
+  "myth": 1.0,
+  "trick": 1.0
+ },
+ "previous_weights": {},
+ "samples": {
+  "series": 0,
+  "workout": 0,
+  "scenario": 0,
+  "myth": 0,
+  "trick": 0
+ },
+ "top": [
+  {
+   "title": "Day 1: Make your workout a meeting",
+   "format": "series",
+   "score": 48
+  }
+ ]
+}
