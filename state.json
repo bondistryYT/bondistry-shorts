@@ -1,11 +1,13 @@
 {
  "used": [
   "d01",
-  "d02"
+  "d02",
+  "w06"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
-  "d02": "XDOB5qIFoh0"
+  "d02": "XDOB5qIFoh0",
+  "w06": "lQnF54DiIYc"
  },
  "posts": {
   "d01": {
@@ -21,6 +23,13 @@
    "title": "Day 2: Pack the gym bag tonight",
    "slot": "am",
    "ts": "2026-12-19T19:26:32.898469"
+  },
+  "w06": {
+   "video_id": "lQnF54DiIYc",
+   "format": "workout",
+   "title": "2 minute workout between meetings",
+   "slot": "pm",
+   "ts": "2026-12-20T00:20:59.871543"
   }
  },
  "stats": {
@@ -28,7 +37,12 @@
    "views": 8,
    "likes": 0,
    "comments": 1
+  },
+  "XDOB5qIFoh0": {
+   "views": 183,
+   "likes": 1,
+   "comments": 1
   }
  },
- "stats_at": "2026-12-19T19:25:48.687811"
+ "stats_at": "2026-12-20T00:20:27.170801"
 }
