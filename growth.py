@@ -79,12 +79,12 @@ def sync(fake=False):
     state["stats"] = stats
     state["stats_at"] = now.isoformat()
 
-    # score each format, only from videos old enough to have settled (>= 2 days)
+    # score every posted video, normalised by days live (capped at 7) so new and old videos compare fairly
     per = {f: [] for f in FORMATS}
     for sid, p in posts.items():
         age = (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400
-        if age >= (0 if fake else 1) and p["format"] in per:
-            per[p["format"]].append(score(stats.get(p["video_id"], {})))
+        if age >= 0 and p["format"] in per:
+            per[p["format"]].append(score(stats.get(p["video_id"], {})) / min(max(age, 0.5), 7))  # per day live, capped at 7 days
     allv = [x for v in per.values() for x in v]
     overall = sum(allv) / len(allv) if allv else 0
     old = load(HERE / "strategy.json", {})
@@ -101,9 +101,9 @@ def sync(fake=False):
     by_slot, by_hour = {}, {}
     for sid, p in posts.items():
         age = (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400
-        if age < (0 if fake else 1):
+        if age < 0:
             continue
-        sc = score(stats.get(p["video_id"], {}))
+        sc = score(stats.get(p["video_id"], {})) / min(max(age, 0.5), 7)
         hr = str(dt.datetime.fromisoformat(p["ts"]).hour)
         by_slot.setdefault(p.get("slot") or "?", []).append(sc)
         by_hour.setdefault(hr, []).append(sc)
@@ -118,7 +118,7 @@ def sync(fake=False):
         if slot_scores[best]["avg"] > 1.4 * max(1, slot_scores[worst]["avg"]):
             rec = f"slot {best} outperforms slot {worst}; consider moving {worst} closer to the {best} hour"
     worst3 = sorted(((score(stats.get(p["video_id"], {})), p) for p in posts.values()
-                     if (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400 >= (0 if fake else 1)),
+                     if (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400 >= 0),
                     key=lambda x: x[0])[:3]
     top = sorted(((score(stats.get(p["video_id"], {})), p) for p in posts.values()), key=lambda x: -x[0])[:5]
     strategy = {
