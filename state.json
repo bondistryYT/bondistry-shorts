@@ -2,12 +2,14 @@
  "used": [
   "d01",
   "d02",
-  "w06"
+  "w06",
+  "d03"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
   "d02": "XDOB5qIFoh0",
-  "w06": "lQnF54DiIYc"
+  "w06": "lQnF54DiIYc",
+  "d03": "GumlK43PaFM"
  },
  "posts": {
   "d01": {
@@ -30,19 +32,31 @@
    "title": "2 minute workout between meetings",
    "slot": "pm",
    "ts": "2026-12-20T00:20:59.871543"
+  },
+  "d03": {
+   "video_id": "GumlK43PaFM",
+   "format": "series",
+   "title": "Day 3: The ten minute lunch walk",
+   "slot": "am",
+   "ts": "2026-12-20T19:30:03.271760"
   }
  },
  "stats": {
   "oDafL6eVMpE": {
-   "views": 8,
+   "views": 10,
    "likes": 0,
    "comments": 1
   },
   "XDOB5qIFoh0": {
-   "views": 183,
+   "views": 191,
    "likes": 1,
+   "comments": 1
+  },
+  "lQnF54DiIYc": {
+   "views": 194,
+   "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-20T00:20:27.170801"
+ "stats_at": "2026-12-20T19:29:21.036203"
 }

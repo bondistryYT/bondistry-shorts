@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-20",
  "format_weights": {
-  "series": 1.0,
-  "workout": 1.0,
+  "series": 0.89,
+  "workout": 1.14,
   "scenario": 1.0,
   "myth": 1.0,
   "trick": 1.0
@@ -15,22 +15,66 @@
   "trick": 1.0
  },
  "samples": {
-  "series": 0,
-  "workout": 0,
+  "series": 2,
+  "workout": 1,
   "scenario": 0,
   "myth": 0,
   "trick": 0
  },
+ "slot_scores": {
+  "am": {
+   "avg": 136,
+   "n": 2
+  },
+  "pm": {
+   "avg": 293,
+   "n": 1
+  }
+ },
+ "hour_scores_utc": {
+  "20": {
+   "avg": 26,
+   "n": 1
+  },
+  "19": {
+   "avg": 246,
+   "n": 1
+  },
+  "0": {
+   "avg": 293,
+   "n": 1
+  }
+ },
+ "schedule_note": "not enough data yet to change posting hours",
+ "bottom": [
+  {
+   "title": "Day 1: Make your workout a meeting",
+   "format": "series"
+  },
+  {
+   "title": "2 minute workout between meetings",
+   "format": "workout"
+  },
+  {
+   "title": "Day 2: Pack the gym bag tonight",
+   "format": "series"
+  }
+ ],
  "top": [
   {
    "title": "Day 2: Pack the gym bag tonight",
    "format": "series",
-   "score": 238
+   "score": 246
+  },
+  {
+   "title": "2 minute workout between meetings",
+   "format": "workout",
+   "score": 234
   },
   {
    "title": "Day 1: Make your workout a meeting",
    "format": "series",
-   "score": 48
+   "score": 50
   }
  ]
 }
