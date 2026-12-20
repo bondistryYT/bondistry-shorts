@@ -2,20 +2,20 @@
  "updated": "2026-12-20",
  "format_weights": {
   "series": 0.89,
-  "workout": 1.14,
+  "workout": 1.17,
   "scenario": 1.0,
   "myth": 1.0,
   "trick": 1.0
  },
  "previous_weights": {
-  "series": 1.0,
-  "workout": 1.0,
+  "series": 0.89,
+  "workout": 1.14,
   "scenario": 1.0,
   "myth": 1.0,
   "trick": 1.0
  },
  "samples": {
-  "series": 2,
+  "series": 3,
   "workout": 1,
   "scenario": 0,
   "myth": 0,
@@ -23,25 +23,25 @@
  },
  "slot_scores": {
   "am": {
-   "avg": 136,
-   "n": 2
+   "avg": 143,
+   "n": 3
   },
   "pm": {
-   "avg": 293,
+   "avg": 304,
    "n": 1
   }
  },
  "hour_scores_utc": {
   "20": {
-   "avg": 26,
+   "avg": 29,
    "n": 1
   },
   "19": {
-   "avg": 246,
-   "n": 1
+   "avg": 200,
+   "n": 2
   },
   "0": {
-   "avg": 293,
+   "avg": 304,
    "n": 1
   }
  },
@@ -52,8 +52,8 @@
    "format": "series"
   },
   {
-   "title": "2 minute workout between meetings",
-   "format": "workout"
+   "title": "Day 3: The ten minute lunch walk",
+   "format": "series"
   },
   {
    "title": "Day 2: Pack the gym bag tonight",
@@ -62,19 +62,24 @@
  ],
  "top": [
   {
-   "title": "Day 2: Pack the gym bag tonight",
-   "format": "series",
-   "score": 246
-  },
-  {
    "title": "2 minute workout between meetings",
    "format": "workout",
-   "score": 234
+   "score": 280
+  },
+  {
+   "title": "Day 2: Pack the gym bag tonight",
+   "format": "series",
+   "score": 245
+  },
+  {
+   "title": "Day 3: The ten minute lunch walk",
+   "format": "series",
+   "score": 91
   },
   {
    "title": "Day 1: Make your workout a meeting",
    "format": "series",
-   "score": 50
+   "score": 60
   }
  ]
 }

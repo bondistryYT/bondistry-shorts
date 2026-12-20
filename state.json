@@ -45,18 +45,27 @@
   "oDafL6eVMpE": {
    "views": 10,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "retention": 59.089999999999996,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 0
   },
   "XDOB5qIFoh0": {
-   "views": 191,
+   "views": 190,
    "likes": 1,
    "comments": 1
   },
   "lQnF54DiIYc": {
-   "views": 194,
+   "views": 240,
+   "likes": 0,
+   "comments": 1
+  },
+  "GumlK43PaFM": {
+   "views": 51,
    "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-20T19:29:21.036203"
+ "stats_at": "2026-12-20T22:26:12.247856"
 }
