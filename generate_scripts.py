@@ -1,5 +1,6 @@
 """Top up scripts_bank.json with fresh scripts using Google's free Gemini API tier.
 
+
 Needs GEMINI_API_KEY (free at aistudio.google.com). Usage: python generate_scripts.py 10
 The bank is also hand-editable: add your own personal stories, they make the channel more original.
 """
@@ -8,29 +9,41 @@ import os
 import sys
 from pathlib import Path
 
+
 import requests
 
+
 import quality
+
 
 HERE = Path(__file__).parent
 BANK = HERE / "scripts_bank.json"
 FORMATS = "series, workout, scenario, myth, trick"
 
+
 PROMPT = """You write 20-30 second YouTube Shorts scripts for a faceless channel called Bondistry, for ONE audience:
 people who train around a demanding job (9-to-5, desk and tech workers, long commutes, business travel).
 Write {n} NEW scripts as a JSON array. Each item has these keys:
 id ("x"), series ("Desk Job Strong"), label (short on-screen tag, e.g. "Crowded Gym"), format (one of: {formats}),
-hook (max 10 words; a specific moment or belief, not a generic motivation line),
-lines (array of 4-5 short spoken sentences, plain conversational words; for format "workout" each line is an object
+hook (max 9 words; the first 2 seconds decide everything. Open on a specific moment, a small tension, or a
+question the viewer instantly answers in their head, e.g. "Your 4pm meeting just ran over. Now what?"),
+lines (array of 4-5 short spoken sentences; for format "workout" each line is an object
 {{"say": "...", "card": "Goblet squat . 3 x 10"}} and the last line has no card), card_title (workout only),
-cta (short; tease what comes next, e.g. "Follow so you do not miss the next one"), title (max 60 chars, no hashtags),
-comment (a specific question or "comment X" prompt), search_terms (array of 4 stock-footage phrases showing
-offices, commutes, home gyms, etc.; no brand names).
-Rules: 40-60 words total. Be concrete and practical (real moments: 6:40pm after a late meeting, packed gym, hotel room).
-Sound like a calm, helpful person, not a hype coach. Second person only ("you"). NEVER claim personal experience
-("I lost 20 pounds") and never invent statistics, quotes or testimonials. No medical, diet or supplement claims;
-workouts must be basic bodyweight or dumbbell moves with a note to go at your own level. Vary formats.
+cta (one short line that loops back to the hook or teases the next video; never a generic "like and subscribe"),
+title (max 60 chars, no hashtags), comment (an easy-to-answer question or a one-word "comment X" prompt),
+search_terms (array of 4 stock-footage phrases showing offices, commutes, home gyms, etc.; no brand names).
+Voice: write it to be SPOKEN by a calm friend who also works a desk job, not read from a page. Use contractions
+(you're, don't, it's), sentences of 3-9 words, and vary rhythm: one very short line ("That's it.") after a longer one.
+Say "you". No filler openers ("In today's video", "Let's talk about"), no hype words (crushing it, grind, beast,
+game changer), no lists of three adjectives. Put the single most useful idea in line 2, not at the end.
+Each script is one idea a viewer can do tonight.
+Rules: 40-60 words total. Be concrete (6:40pm after a late meeting, packed gym, hotel room, standing desk).
+NEVER claim personal experience ("I lost 20 pounds") and never invent statistics, quotes, studies or testimonials.
+No medical, diet or supplement claims; workouts must be basic bodyweight or dumbbell moves with a note to go at
+your own level. Vary formats.
 {hints}Do not reuse these titles: {titles}. Return ONLY the JSON array."""
+
+
 
 
 def generate(n=10, hints=""):
@@ -59,11 +72,3 @@ def generate(n=10, hints=""):
             continue
         it["id"] = f"g{nxt:03d}"
         nxt += 1
-        bank.append(it)
-        added += 1
-    BANK.write_text(json.dumps(bank, indent=1, ensure_ascii=False))
-    return added
-
-
-if __name__ == "__main__":
-    print("Added", generate(int(sys.argv[1]) if len(sys.argv) > 1 else 10), "scripts")
