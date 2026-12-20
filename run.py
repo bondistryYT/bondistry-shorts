@@ -47,7 +47,8 @@ def pick_script(bank, state, strategy, slot):
     if not pool:
         return None
     w = strategy.get("format_weights", {})
-    lean = {"scenario": 1.5, "myth": 1.5} if slot == "pm" else {}
+    # lean toward short practical workday habits over generic motivation (still scaled by learned weights)
+    lean = {"scenario": 1.4, "trick": 1.4, "workout": 1.2, "myth": 0.6}
     return random.choices(pool, weights=[w.get(fmt_of(s), 1.0) * lean.get(fmt_of(s), 1.0) for s in pool], k=1)[0]
 
 
@@ -105,6 +106,10 @@ def main():
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir()
     sid = script["id"]
+    if is_episode(script):  # series: give viewers a clear reason to subscribe for tomorrow
+        n = int(sid[1:])
+        script = dict(script, cta=(f"Subscribe so you don't miss Day {n + 1} tomorrow." if n < 14
+                                   else "That's the reset. Subscribe, and tell us which day helped most."))
     # lines may be plain strings or {"say": ..., "card": ...} (card = follow-along checklist item)
     lines = [l if isinstance(l, dict) else {"say": l} for l in script["lines"]]
     narration = " ".join([script["hook"], *[l["say"] for l in lines], script["cta"]])
