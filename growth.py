@@ -83,7 +83,7 @@ def sync(fake=False):
     per = {f: [] for f in FORMATS}
     for sid, p in posts.items():
         age = (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400
-        if age >= (0 if fake else 2) and p["format"] in per:
+        if age >= (0 if fake else 1) and p["format"] in per:
             per[p["format"]].append(score(stats.get(p["video_id"], {})))
     allv = [x for v in per.values() for x in v]
     overall = sum(allv) / len(allv) if allv else 0
@@ -101,7 +101,7 @@ def sync(fake=False):
     by_slot, by_hour = {}, {}
     for sid, p in posts.items():
         age = (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400
-        if age < (0 if fake else 2):
+        if age < (0 if fake else 1):
             continue
         sc = score(stats.get(p["video_id"], {}))
         hr = str(dt.datetime.fromisoformat(p["ts"]).hour)
@@ -110,15 +110,15 @@ def sync(fake=False):
     avg = lambda v: round(sum(v) / len(v))
     slot_scores = {k: {"avg": avg(v), "n": len(v)} for k, v in by_slot.items()}
     hour_scores = {k: {"avg": avg(v), "n": len(v)} for k, v in by_hour.items()}
-    # only suggest a shift once every slot has >= 8 settled videos and one clearly wins (+40%)
+    # only suggest a shift once every slot has >= 4 settled videos and one clearly wins (+40%)
     rec = None
-    if len(slot_scores) >= 2 and all(s["n"] >= 8 for s in slot_scores.values()):
+    if len(slot_scores) >= 2 and all(s["n"] >= 4 for s in slot_scores.values()):
         best = max(slot_scores, key=lambda k: slot_scores[k]["avg"])
         worst = min(slot_scores, key=lambda k: slot_scores[k]["avg"])
         if slot_scores[best]["avg"] > 1.4 * max(1, slot_scores[worst]["avg"]):
             rec = f"slot {best} outperforms slot {worst}; consider moving {worst} closer to the {best} hour"
     worst3 = sorted(((score(stats.get(p["video_id"], {})), p) for p in posts.values()
-                     if (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400 >= (0 if fake else 2)),
+                     if (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400 >= (0 if fake else 1)),
                     key=lambda x: x[0])[:3]
     top = sorted(((score(stats.get(p["video_id"], {})), p) for p in posts.values()), key=lambda x: -x[0])[:5]
     strategy = {
