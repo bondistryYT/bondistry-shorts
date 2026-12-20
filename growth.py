@@ -97,12 +97,39 @@ def sync(fake=False):
             weights[f] = round(min(2.5, max(0.4, ratio)), 2)
         else:
             weights[f] = 1.0
+    # when do viewers respond? score by slot and by UTC posting hour (settled videos only)
+    by_slot, by_hour = {}, {}
+    for sid, p in posts.items():
+        age = (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400
+        if age < (0 if fake else 2):
+            continue
+        sc = score(stats.get(p["video_id"], {}))
+        hr = str(dt.datetime.fromisoformat(p["ts"]).hour)
+        by_slot.setdefault(p.get("slot") or "?", []).append(sc)
+        by_hour.setdefault(hr, []).append(sc)
+    avg = lambda v: round(sum(v) / len(v))
+    slot_scores = {k: {"avg": avg(v), "n": len(v)} for k, v in by_slot.items()}
+    hour_scores = {k: {"avg": avg(v), "n": len(v)} for k, v in by_hour.items()}
+    # only suggest a shift once every slot has >= 8 settled videos and one clearly wins (+40%)
+    rec = None
+    if len(slot_scores) >= 2 and all(s["n"] >= 8 for s in slot_scores.values()):
+        best = max(slot_scores, key=lambda k: slot_scores[k]["avg"])
+        worst = min(slot_scores, key=lambda k: slot_scores[k]["avg"])
+        if slot_scores[best]["avg"] > 1.4 * max(1, slot_scores[worst]["avg"]):
+            rec = f"slot {best} outperforms slot {worst}; consider moving {worst} closer to the {best} hour"
+    worst3 = sorted(((score(stats.get(p["video_id"], {})), p) for p in posts.values()
+                     if (now - dt.datetime.fromisoformat(p["ts"])).total_seconds() / 86400 >= (0 if fake else 2)),
+                    key=lambda x: x[0])[:3]
     top = sorted(((score(stats.get(p["video_id"], {})), p) for p in posts.values()), key=lambda x: -x[0])[:5]
     strategy = {
         "updated": now.date().isoformat(),
         "format_weights": weights,
         "previous_weights": old.get("format_weights", {}),
         "samples": {f: len(v) for f, v in per.items()},
+        "slot_scores": slot_scores,
+        "hour_scores_utc": hour_scores,
+        "schedule_note": rec or "not enough data yet to change posting hours",
+        "bottom": [{"title": p["title"], "format": p["format"]} for s, p in worst3],
         "top": [{"title": p["title"], "format": p["format"], "score": round(s)} for s, p in top],
     }
     (HERE / "strategy.json").write_text(json.dumps(strategy, indent=1))
