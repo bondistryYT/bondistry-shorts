@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "format_weights": {
-  "series": 0.89,
-  "workout": 1.17,
+  "series": 0.92,
+  "workout": 1.12,
   "scenario": 1.0,
   "myth": 1.0,
   "trick": 1.0
  },
  "previous_weights": {
   "series": 0.89,
-  "workout": 1.14,
+  "workout": 1.17,
   "scenario": 1.0,
   "myth": 1.0,
   "trick": 1.0
@@ -23,25 +23,25 @@
  },
  "slot_scores": {
   "am": {
-   "avg": 143,
+   "avg": 158,
    "n": 3
   },
   "pm": {
-   "avg": 304,
+   "avg": 276,
    "n": 1
   }
  },
  "hour_scores_utc": {
   "20": {
-   "avg": 29,
+   "avg": 27,
    "n": 1
   },
   "19": {
-   "avg": 200,
+   "avg": 223,
    "n": 2
   },
   "0": {
-   "avg": 304,
+   "avg": 276,
    "n": 1
   }
  },
@@ -69,12 +69,12 @@
   {
    "title": "Day 2: Pack the gym bag tonight",
    "format": "series",
-   "score": 245
+   "score": 248
   },
   {
    "title": "Day 3: The ten minute lunch walk",
    "format": "series",
-   "score": 91
+   "score": 121
   },
   {
    "title": "Day 1: Make your workout a meeting",

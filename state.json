@@ -3,13 +3,15 @@
   "d01",
   "d02",
   "w06",
-  "d03"
+  "d03",
+  "w01"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
   "d02": "XDOB5qIFoh0",
   "w06": "lQnF54DiIYc",
-  "d03": "GumlK43PaFM"
+  "d03": "GumlK43PaFM",
+  "w01": "Ds3tgwTKOtA"
  },
  "posts": {
   "d01": {
@@ -39,6 +41,13 @@
    "title": "Day 3: The ten minute lunch walk",
    "slot": "am",
    "ts": "2026-12-20T19:30:03.271760"
+  },
+  "w01": {
+   "video_id": "Ds3tgwTKOtA",
+   "format": "workout",
+   "title": "15 minute lunch break workout (dumbbells)",
+   "slot": "pm",
+   "ts": "2026-12-21T00:40:11.781335"
   }
  },
  "stats": {
@@ -52,7 +61,7 @@
    "minutes": 0
   },
   "XDOB5qIFoh0": {
-   "views": 190,
+   "views": 193,
    "likes": 1,
    "comments": 1
   },
@@ -62,10 +71,10 @@
    "comments": 1
   },
   "GumlK43PaFM": {
-   "views": 51,
+   "views": 81,
    "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-20T22:26:12.247856"
+ "stats_at": "2026-12-21T00:39:32.484331"
 }
