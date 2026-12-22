@@ -5,7 +5,8 @@
   "w06",
   "d03",
   "w01",
-  "d04"
+  "d04",
+  "w04"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
@@ -13,7 +14,8 @@
   "w06": "lQnF54DiIYc",
   "d03": "GumlK43PaFM",
   "w01": "Ds3tgwTKOtA",
-  "d04": "_2FAUQBV_PI"
+  "d04": "_2FAUQBV_PI",
+  "w04": "2jzVgSGTmkM"
  },
  "posts": {
   "d01": {
@@ -57,6 +59,13 @@
    "title": "Day 4: Stand up every hour",
    "slot": "am",
    "ts": "2026-12-21T19:33:37.798163"
+  },
+  "w04": {
+   "video_id": "2jzVgSGTmkM",
+   "format": "workout",
+   "title": "5 minute desk reset (no equipment)",
+   "slot": "pm",
+   "ts": "2026-12-22T00:32:48.607938"
   }
  },
  "stats": {
@@ -64,7 +73,7 @@
    "views": 10,
    "likes": 0,
    "comments": 1,
-   "retention": 59.089999999999996,
+   "retention": 62.74000000000001,
    "subs": 0,
    "shares": 0,
    "minutes": 0
@@ -72,12 +81,20 @@
   "XDOB5qIFoh0": {
    "views": 193,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "retention": 223.00999999999996,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 26
   },
   "lQnF54DiIYc": {
    "views": 240,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "retention": 63.85999999999999,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 13
   },
   "GumlK43PaFM": {
    "views": 109,
@@ -85,10 +102,15 @@
    "comments": 1
   },
   "Ds3tgwTKOtA": {
-   "views": 273,
+   "views": 278,
    "likes": 1,
+   "comments": 1
+  },
+  "_2FAUQBV_PI": {
+   "views": 6,
+   "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-21T19:32:55.175511"
+ "stats_at": "2026-12-22T00:31:59.622170"
 }
