@@ -6,7 +6,8 @@
   "d03",
   "w01",
   "d04",
-  "w04"
+  "w04",
+  "d05"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
@@ -15,7 +16,8 @@
   "d03": "GumlK43PaFM",
   "w01": "Ds3tgwTKOtA",
   "d04": "_2FAUQBV_PI",
-  "w04": "2jzVgSGTmkM"
+  "w04": "2jzVgSGTmkM",
+  "d05": "oYYIzLMvse4"
  },
  "posts": {
   "d01": {
@@ -66,6 +68,13 @@
    "title": "5 minute desk reset (no equipment)",
    "slot": "pm",
    "ts": "2026-12-22T00:32:48.607938"
+  },
+  "d05": {
+   "video_id": "oYYIzLMvse4",
+   "format": "series",
+   "title": "Day 5: Decide lunch before you are hungry",
+   "slot": "am",
+   "ts": "2026-12-22T19:38:28.966043"
   }
  },
  "stats": {
@@ -102,15 +111,20 @@
    "comments": 1
   },
   "Ds3tgwTKOtA": {
-   "views": 278,
+   "views": 284,
    "likes": 1,
    "comments": 1
   },
   "_2FAUQBV_PI": {
-   "views": 6,
+   "views": 15,
+   "likes": 0,
+   "comments": 1
+  },
+  "2jzVgSGTmkM": {
+   "views": 14,
    "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-22T00:31:59.622170"
+ "stats_at": "2026-12-22T19:37:48.890900"
 }

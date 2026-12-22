@@ -1,62 +1,62 @@
 {
  "updated": "2026-12-22",
  "format_weights": {
+  "series": 0.93,
+  "workout": 1.09,
+  "scenario": 1.0,
+  "myth": 1.0,
+  "trick": 1.0
+ },
+ "previous_weights": {
   "series": 0.88,
   "workout": 1.17,
   "scenario": 1.0,
   "myth": 1.0,
   "trick": 1.0
  },
- "previous_weights": {
-  "series": 0.78,
-  "workout": 1.26,
-  "scenario": 1.0,
-  "myth": 1.0,
-  "trick": 1.0
- },
  "samples": {
   "series": 4,
-  "workout": 2,
+  "workout": 3,
   "scenario": 0,
   "myth": 0,
   "trick": 0
  },
  "slot_scores": {
   "am": {
-   "avg": 138,
+   "avg": 94,
    "n": 4
   },
   "pm": {
-   "avg": 254,
-   "n": 2
+   "avg": 127,
+   "n": 3
   }
  },
  "hour_scores_utc": {
   "20": {
-   "avg": 19,
+   "avg": 15,
    "n": 1
   },
   "19": {
-   "avg": 177,
+   "avg": 121,
    "n": 3
   },
   "0": {
-   "avg": 254,
-   "n": 2
+   "avg": 127,
+   "n": 3
   }
  },
  "schedule_note": "not enough data yet to change posting hours",
  "bottom": [
+  {
+   "title": "5 minute desk reset (no equipment)",
+   "format": "workout"
+  },
   {
    "title": "Day 4: Stand up every hour",
    "format": "series"
   },
   {
    "title": "Day 1: Make your workout a meeting",
-   "format": "series"
-  },
-  {
-   "title": "Day 3: The ten minute lunch walk",
    "format": "series"
   }
  ],
@@ -74,7 +74,7 @@
   {
    "title": "15 minute lunch break workout (dumbbells)",
    "format": "workout",
-   "score": 333
+   "score": 339
   },
   {
    "title": "Day 3: The ten minute lunch walk",
