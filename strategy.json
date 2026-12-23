@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "format_weights": {
+  "series": 0.74,
+  "workout": 1.35,
+  "scenario": 1.0,
+  "myth": 1.0,
+  "trick": 1.0
+ },
+ "previous_weights": {
   "series": 0.93,
   "workout": 1.09,
   "scenario": 1.0,
   "myth": 1.0,
   "trick": 1.0
  },
- "previous_weights": {
-  "series": 0.88,
-  "workout": 1.17,
-  "scenario": 1.0,
-  "myth": 1.0,
-  "trick": 1.0
- },
  "samples": {
-  "series": 4,
+  "series": 5,
   "workout": 3,
   "scenario": 0,
   "myth": 0,
@@ -23,11 +23,11 @@
  },
  "slot_scores": {
   "am": {
-   "avg": 94,
-   "n": 4
+   "avg": 96,
+   "n": 5
   },
   "pm": {
-   "avg": 127,
+   "avg": 277,
    "n": 3
   }
  },
@@ -37,11 +37,11 @@
    "n": 1
   },
   "19": {
-   "avg": 121,
-   "n": 3
+   "avg": 116,
+   "n": 4
   },
   "0": {
-   "avg": 127,
+   "avg": 277,
    "n": 3
   }
  },
@@ -62,29 +62,29 @@
  ],
  "top": [
   {
+   "title": "15 minute lunch break workout (dumbbells)",
+   "format": "workout",
+   "score": 1323
+  },
+  {
    "title": "Day 2: Pack the gym bag tonight",
    "format": "series",
-   "score": 702
+   "score": 676
   },
   {
    "title": "2 minute workout between meetings",
    "format": "workout",
-   "score": 347
-  },
-  {
-   "title": "15 minute lunch break workout (dumbbells)",
-   "format": "workout",
-   "score": 339
+   "score": 340
   },
   {
    "title": "Day 3: The ten minute lunch walk",
    "format": "series",
-   "score": 149
+   "score": 153
   },
   {
-   "title": "Day 1: Make your workout a meeting",
+   "title": "Day 5: Decide lunch before you are hungry",
    "format": "series",
-   "score": 61
+   "score": 69
   }
  ]
 }

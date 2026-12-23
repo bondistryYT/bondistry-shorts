@@ -7,7 +7,8 @@
   "w01",
   "d04",
   "w04",
-  "d05"
+  "d05",
+  "m02"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
@@ -17,7 +18,8 @@
   "w01": "Ds3tgwTKOtA",
   "d04": "_2FAUQBV_PI",
   "w04": "2jzVgSGTmkM",
-  "d05": "oYYIzLMvse4"
+  "d05": "oYYIzLMvse4",
+  "m02": "DRGids1K1DA"
  },
  "posts": {
   "d01": {
@@ -75,6 +77,13 @@
    "title": "Day 5: Decide lunch before you are hungry",
    "slot": "am",
    "ts": "2026-12-22T19:38:28.966043"
+  },
+  "m02": {
+   "video_id": "DRGids1K1DA",
+   "format": "myth",
+   "title": "Stop switching programs",
+   "slot": "pm",
+   "ts": "2026-12-23T00:30:07.298468"
   }
  },
  "stats": {
@@ -91,29 +100,37 @@
    "views": 193,
    "likes": 1,
    "comments": 1,
-   "retention": 223.00999999999996,
+   "retention": 212.65,
    "subs": 0,
    "shares": 0,
    "minutes": 26
   },
   "lQnF54DiIYc": {
-   "views": 240,
+   "views": 239,
    "likes": 0,
    "comments": 1,
-   "retention": 63.85999999999999,
+   "retention": 61.75000000000001,
    "subs": 0,
    "shares": 0,
-   "minutes": 13
+   "minutes": 16
   },
   "GumlK43PaFM": {
    "views": 109,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "retention": 42.74,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 6
   },
   "Ds3tgwTKOtA": {
-   "views": 284,
+   "views": 290,
    "likes": 1,
-   "comments": 1
+   "comments": 1,
+   "retention": 323.43,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 133
   },
   "_2FAUQBV_PI": {
    "views": 15,
@@ -124,7 +141,12 @@
    "views": 14,
    "likes": 0,
    "comments": 1
+  },
+  "oYYIzLMvse4": {
+   "views": 29,
+   "likes": 0,
+   "comments": 1
   }
  },
- "stats_at": "2026-12-22T19:37:48.890900"
+ "stats_at": "2026-12-23T00:29:20.616995"
 }
