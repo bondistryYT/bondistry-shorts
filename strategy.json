@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "format_weights": {
+  "series": 0.76,
+  "workout": 1.25,
+  "scenario": 1.0,
+  "myth": 1.16,
+  "trick": 1.0
+ },
+ "previous_weights": {
   "series": 0.69,
   "workout": 1.27,
   "scenario": 1.0,
   "myth": 1.21,
   "trick": 1.0
  },
- "previous_weights": {
-  "series": 0.74,
-  "workout": 1.35,
-  "scenario": 1.0,
-  "myth": 1.0,
-  "trick": 1.0
- },
  "samples": {
-  "series": 5,
+  "series": 6,
   "workout": 3,
   "scenario": 0,
   "myth": 1,
@@ -23,11 +23,11 @@
  },
  "slot_scores": {
   "am": {
-   "avg": 65,
-   "n": 5
+   "avg": 75,
+   "n": 6
   },
   "pm": {
-   "avg": 208,
+   "avg": 180,
    "n": 4
   }
  },
@@ -37,11 +37,11 @@
    "n": 1
   },
   "19": {
-   "avg": 78,
-   "n": 4
+   "avg": 88,
+   "n": 5
   },
   "0": {
-   "avg": 208,
+   "avg": 180,
    "n": 4
   }
  },
@@ -52,11 +52,11 @@
    "format": "workout"
   },
   {
-   "title": "Day 4: Stand up every hour",
+   "title": "Day 1: Make your workout a meeting",
    "format": "series"
   },
   {
-   "title": "Day 1: Make your workout a meeting",
+   "title": "Day 6: The shutdown ritual",
    "format": "series"
   }
  ],
@@ -64,7 +64,7 @@
   {
    "title": "15 minute lunch break workout (dumbbells)",
    "format": "workout",
-   "score": 1323
+   "score": 1269
   },
   {
    "title": "Day 2: Pack the gym bag tonight",

@@ -9,7 +9,8 @@
   "w04",
   "d05",
   "m02",
-  "d06"
+  "d06",
+  "w05"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
@@ -21,7 +22,8 @@
   "w04": "2jzVgSGTmkM",
   "d05": "oYYIzLMvse4",
   "m02": "DRGids1K1DA",
-  "d06": "-3NDiGIO3Jg"
+  "d06": "-3NDiGIO3Jg",
+  "w05": "PIhNWBstNKg"
  },
  "posts": {
   "d01": {
@@ -93,6 +95,13 @@
    "title": "Day 6: The shutdown ritual",
    "slot": "am",
    "ts": "2026-12-23T19:36:58.120080"
+  },
+  "w05": {
+   "video_id": "PIhNWBstNKg",
+   "format": "workout",
+   "title": "30 minute full body workout for busy people",
+   "slot": "pm",
+   "ts": "2026-12-24T00:32:36.880012"
   }
  },
  "stats": {
@@ -136,20 +145,28 @@
    "views": 290,
    "likes": 1,
    "comments": 1,
-   "retention": 323.43,
+   "retention": 307.69,
    "subs": 0,
    "shares": 0,
-   "minutes": 133
+   "minutes": 134
   },
   "_2FAUQBV_PI": {
    "views": 16,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "retention": 152.71,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 2
   },
   "2jzVgSGTmkM": {
    "views": 14,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "retention": 18.54,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 0
   },
   "oYYIzLMvse4": {
    "views": 24,
@@ -160,7 +177,12 @@
    "views": 120,
    "likes": 2,
    "comments": 1
+  },
+  "-3NDiGIO3Jg": {
+   "views": 22,
+   "likes": 0,
+   "comments": 1
   }
  },
- "stats_at": "2026-12-23T19:36:21.273726"
+ "stats_at": "2026-12-24T00:31:49.007245"
 }
