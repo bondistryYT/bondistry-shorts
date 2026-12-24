@@ -1,48 +1,48 @@
 {
  "updated": "2026-12-24",
  "format_weights": {
+  "series": 0.7,
+  "workout": 1.35,
+  "scenario": 1.0,
+  "myth": 1.07,
+  "trick": 1.0
+ },
+ "previous_weights": {
   "series": 0.76,
   "workout": 1.25,
   "scenario": 1.0,
   "myth": 1.16,
   "trick": 1.0
  },
- "previous_weights": {
-  "series": 0.69,
-  "workout": 1.27,
-  "scenario": 1.0,
-  "myth": 1.21,
-  "trick": 1.0
- },
  "samples": {
   "series": 6,
-  "workout": 3,
+  "workout": 4,
   "scenario": 0,
   "myth": 1,
   "trick": 0
  },
  "slot_scores": {
   "am": {
-   "avg": 75,
+   "avg": 47,
    "n": 6
   },
   "pm": {
-   "avg": 180,
-   "n": 4
+   "avg": 134,
+   "n": 5
   }
  },
  "hour_scores_utc": {
   "20": {
-   "avg": 12,
+   "avg": 10,
    "n": 1
   },
   "19": {
-   "avg": 88,
+   "avg": 54,
    "n": 5
   },
   "0": {
-   "avg": 180,
-   "n": 4
+   "avg": 134,
+   "n": 5
   }
  },
  "schedule_note": "slot pm outperforms slot am; consider moving am closer to the pm hour",
@@ -56,7 +56,7 @@
    "format": "series"
   },
   {
-   "title": "Day 6: The shutdown ritual",
+   "title": "Day 5: Decide lunch before you are hungry",
    "format": "series"
   }
  ],
@@ -69,7 +69,7 @@
   {
    "title": "Day 2: Pack the gym bag tonight",
    "format": "series",
-   "score": 676
+   "score": 439
   },
   {
    "title": "2 minute workout between meetings",
@@ -79,7 +79,7 @@
   {
    "title": "Stop switching programs",
    "format": "myth",
-   "score": 190
+   "score": 199
   },
   {
    "title": "Day 3: The ten minute lunch walk",

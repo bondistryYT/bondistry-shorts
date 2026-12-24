@@ -10,7 +10,8 @@
   "d05",
   "m02",
   "d06",
-  "w05"
+  "w05",
+  "d07"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
@@ -23,7 +24,8 @@
   "d05": "oYYIzLMvse4",
   "m02": "DRGids1K1DA",
   "d06": "-3NDiGIO3Jg",
-  "w05": "PIhNWBstNKg"
+  "w05": "PIhNWBstNKg",
+  "d07": "Y9qJzzcsWys"
  },
  "posts": {
   "d01": {
@@ -102,6 +104,13 @@
    "title": "30 minute full body workout for busy people",
    "slot": "pm",
    "ts": "2026-12-24T00:32:36.880012"
+  },
+  "d07": {
+   "video_id": "Y9qJzzcsWys",
+   "format": "series",
+   "title": "Day 7: A 20 minute session for busy people",
+   "slot": "am",
+   "ts": "2026-12-24T19:34:13.745771"
   }
  },
  "stats": {
@@ -118,7 +127,7 @@
    "views": 193,
    "likes": 1,
    "comments": 1,
-   "retention": 212.65,
+   "retention": 116.96,
    "subs": 0,
    "shares": 0,
    "minutes": 26
@@ -127,7 +136,7 @@
    "views": 239,
    "likes": 0,
    "comments": 1,
-   "retention": 61.75000000000001,
+   "retention": 61.79,
    "subs": 0,
    "shares": 0,
    "minutes": 16
@@ -174,15 +183,20 @@
    "comments": 1
   },
   "DRGids1K1DA": {
-   "views": 120,
+   "views": 129,
    "likes": 2,
    "comments": 1
   },
   "-3NDiGIO3Jg": {
-   "views": 22,
+   "views": 34,
+   "likes": 0,
+   "comments": 1
+  },
+  "PIhNWBstNKg": {
+   "views": 68,
    "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-24T00:31:49.007245"
+ "stats_at": "2026-12-24T19:33:34.718065"
 }
