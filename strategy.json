@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "format_weights": {
+  "series": 0.79,
+  "workout": 1.25,
+  "scenario": 1.0,
+  "myth": 1.07,
+  "trick": 1.0
+ },
+ "previous_weights": {
   "series": 0.7,
   "workout": 1.35,
   "scenario": 1.0,
   "myth": 1.07,
   "trick": 1.0
  },
- "previous_weights": {
-  "series": 0.76,
-  "workout": 1.25,
-  "scenario": 1.0,
-  "myth": 1.16,
-  "trick": 1.0
- },
  "samples": {
-  "series": 6,
+  "series": 7,
   "workout": 4,
   "scenario": 0,
   "myth": 1,
@@ -23,11 +23,11 @@
  },
  "slot_scores": {
   "am": {
-   "avg": 47,
-   "n": 6
+   "avg": 64,
+   "n": 7
   },
   "pm": {
-   "avg": 134,
+   "avg": 128,
    "n": 5
   }
  },
@@ -37,11 +37,11 @@
    "n": 1
   },
   "19": {
-   "avg": 54,
-   "n": 5
+   "avg": 73,
+   "n": 6
   },
   "0": {
-   "avg": 134,
+   "avg": 128,
    "n": 5
   }
  },
@@ -56,7 +56,7 @@
    "format": "series"
   },
   {
-   "title": "Day 5: Decide lunch before you are hungry",
+   "title": "Day 6: The shutdown ritual",
    "format": "series"
   }
  ],
@@ -64,7 +64,7 @@
   {
    "title": "15 minute lunch break workout (dumbbells)",
    "format": "workout",
-   "score": 1269
+   "score": 1259
   },
   {
    "title": "Day 2: Pack the gym bag tonight",
@@ -79,7 +79,7 @@
   {
    "title": "Stop switching programs",
    "format": "myth",
-   "score": 199
+   "score": 236
   },
   {
    "title": "Day 3: The ten minute lunch walk",

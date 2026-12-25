@@ -11,7 +11,8 @@
   "m02",
   "d06",
   "w05",
-  "d07"
+  "d07",
+  "m01"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
@@ -25,7 +26,8 @@
   "m02": "DRGids1K1DA",
   "d06": "-3NDiGIO3Jg",
   "w05": "PIhNWBstNKg",
-  "d07": "Y9qJzzcsWys"
+  "d07": "Y9qJzzcsWys",
+  "m01": "bsMBV7m8y50"
  },
  "posts": {
   "d01": {
@@ -111,6 +113,13 @@
    "title": "Day 7: A 20 minute session for busy people",
    "slot": "am",
    "ts": "2026-12-24T19:34:13.745771"
+  },
+  "m01": {
+   "video_id": "bsMBV7m8y50",
+   "format": "myth",
+   "title": "You do not need 90 minutes",
+   "slot": "pm",
+   "ts": "2026-12-25T00:32:43.803997"
   }
  },
  "stats": {
@@ -154,10 +163,10 @@
    "views": 290,
    "likes": 1,
    "comments": 1,
-   "retention": 307.69,
+   "retention": 305.06,
    "subs": 0,
    "shares": 0,
-   "minutes": 134
+   "minutes": 135
   },
   "_2FAUQBV_PI": {
    "views": 16,
@@ -180,12 +189,20 @@
   "oYYIzLMvse4": {
    "views": 24,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "retention": 83.07,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 0
   },
   "DRGids1K1DA": {
    "views": 129,
    "likes": 2,
-   "comments": 1
+   "comments": 1,
+   "retention": 58.62,
+   "subs": 0,
+   "shares": 0,
+   "minutes": 6
   },
   "-3NDiGIO3Jg": {
    "views": 34,
@@ -193,10 +210,15 @@
    "comments": 1
   },
   "PIhNWBstNKg": {
-   "views": 68,
+   "views": 72,
+   "likes": 1,
+   "comments": 1
+  },
+  "Y9qJzzcsWys": {
+   "views": 49,
    "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-24T19:33:34.718065"
+ "stats_at": "2026-12-25T00:31:51.877117"
 }
