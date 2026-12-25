@@ -2,14 +2,14 @@
  "updated": "2026-12-25",
  "format_weights": {
   "series": 0.79,
-  "workout": 1.25,
+  "workout": 1.16,
   "scenario": 1.0,
-  "myth": 1.07,
+  "myth": 1.19,
   "trick": 1.0
  },
  "previous_weights": {
-  "series": 0.7,
-  "workout": 1.35,
+  "series": 0.79,
+  "workout": 1.25,
   "scenario": 1.0,
   "myth": 1.07,
   "trick": 1.0
@@ -18,31 +18,31 @@
   "series": 7,
   "workout": 4,
   "scenario": 0,
-  "myth": 1,
+  "myth": 2,
   "trick": 0
  },
  "slot_scores": {
   "am": {
-   "avg": 64,
+   "avg": 56,
    "n": 7
   },
   "pm": {
-   "avg": 128,
-   "n": 5
+   "avg": 108,
+   "n": 6
   }
  },
  "hour_scores_utc": {
   "20": {
-   "avg": 10,
+   "avg": 9,
    "n": 1
   },
   "19": {
-   "avg": 73,
+   "avg": 64,
    "n": 6
   },
   "0": {
-   "avg": 128,
-   "n": 5
+   "avg": 108,
+   "n": 6
   }
  },
  "schedule_note": "slot pm outperforms slot am; consider moving am closer to the pm hour",
@@ -64,7 +64,7 @@
   {
    "title": "15 minute lunch break workout (dumbbells)",
    "format": "workout",
-   "score": 1259
+   "score": 1282
   },
   {
    "title": "Day 2: Pack the gym bag tonight",
@@ -82,9 +82,9 @@
    "score": 236
   },
   {
-   "title": "Day 3: The ten minute lunch walk",
+   "title": "Day 7: A 20 minute session for busy people",
    "format": "series",
-   "score": 153
+   "score": 184
   }
  ]
 }

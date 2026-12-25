@@ -12,7 +12,8 @@
   "d06",
   "w05",
   "d07",
-  "m01"
+  "m01",
+  "d08"
  ],
  "uploaded": {
   "d01": "oDafL6eVMpE",
@@ -27,7 +28,8 @@
   "d06": "-3NDiGIO3Jg",
   "w05": "PIhNWBstNKg",
   "d07": "Y9qJzzcsWys",
-  "m01": "bsMBV7m8y50"
+  "m01": "bsMBV7m8y50",
+  "d08": "SnV-Nqk2btk"
  },
  "posts": {
   "d01": {
@@ -120,6 +122,13 @@
    "title": "You do not need 90 minutes",
    "slot": "pm",
    "ts": "2026-12-25T00:32:43.803997"
+  },
+  "d08": {
+   "video_id": "SnV-Nqk2btk",
+   "format": "series",
+   "title": "Day 8: Protect your bedtime",
+   "slot": "am",
+   "ts": "2026-12-25T19:33:42.189202"
   }
  },
  "stats": {
@@ -163,7 +172,7 @@
    "views": 290,
    "likes": 1,
    "comments": 1,
-   "retention": 305.06,
+   "retention": 311.73,
    "subs": 0,
    "shares": 0,
    "minutes": 135
@@ -205,20 +214,25 @@
    "minutes": 6
   },
   "-3NDiGIO3Jg": {
-   "views": 34,
+   "views": 35,
    "likes": 0,
    "comments": 1
   },
   "PIhNWBstNKg": {
-   "views": 72,
+   "views": 75,
    "likes": 1,
    "comments": 1
   },
   "Y9qJzzcsWys": {
-   "views": 49,
+   "views": 144,
+   "likes": 0,
+   "comments": 1
+  },
+  "bsMBV7m8y50": {
+   "views": 82,
    "likes": 0,
    "comments": 1
   }
  },
- "stats_at": "2026-12-25T00:31:51.877117"
+ "stats_at": "2026-12-25T19:33:09.979040"
 }
